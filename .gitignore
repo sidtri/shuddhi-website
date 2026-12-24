@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+.env
+.ga4-service-account.json
+.ga4-oauth-client.json
+.ga4-oauth-token.json
+.ssr/

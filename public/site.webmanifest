@@ -1,0 +1,22 @@
+{
+  "name": "Shuddhi — Offline AI Photo Cleanser",
+  "short_name": "Shuddhi",
+  "description": "Free, offline AI photo cleanser and organizer for Android. Clean your photos, keep your memories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#13213a",
+  "theme_color": "#1e3057",
+  "icons": [
+    {
+      "src": "/shuddhi-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

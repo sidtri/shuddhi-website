@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="flameOuter" gradientUnits="userSpaceOnUse" cx="254" cy="282" r="120">
+      <stop offset="0" stop-color="#FFD86B"/>
+      <stop offset="0.38" stop-color="#FFB22E"/>
+      <stop offset="0.72" stop-color="#F58A1E"/>
+      <stop offset="1" stop-color="#D95316"/>
+    </radialGradient>
+    <radialGradient id="flameCore" gradientUnits="userSpaceOnUse" cx="254" cy="284" r="68">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#FFF7CF"/>
+      <stop offset="0.78" stop-color="#FFD669"/>
+      <stop offset="1" stop-color="#FFB12C" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="lensGlow" gradientUnits="userSpaceOnUse" cx="256" cy="274" r="88">
+      <stop offset="0" stop-color="#FFBE4A" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#F58A1E" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#F58A1E" stop-opacity="0"/>
+    </radialGradient>
+    <g id="motif">
+      <!-- subtle kolam halo behind the photo stack -->
+      <circle cx="256" cy="256" r="196" fill="none" stroke="#FBF1DC" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 20" opacity="0.22"/>
+      <!-- block-print flecks around the halo -->
+      <g fill="#FBF1DC" opacity="0.5">
+        <circle cx="70" cy="246" r="4.5"/>
+        <circle cx="86" cy="274" r="3"/>
+        <circle cx="438" cy="268" r="4.5"/>
+        <circle cx="424" cy="298" r="3"/>
+        <circle cx="256" cy="44" r="3.5"/>
+        <circle cx="256" cy="468" r="3.5"/>
+      </g>
+
+      <!-- hand-cut stacked photo cards -->
+      <g transform="rotate(-11 256 256)">
+        <rect x="114" y="124" width="282" height="282" rx="58" fill="#C75B39"/>
+      </g>
+      <g transform="rotate(-5.5 256 256)">
+        <rect x="110" y="116" width="288" height="288" rx="56" fill="#2E6B4F"/>
+      </g>
+      <g transform="rotate(2.5 256 256)">
+        <path d="M162 110
+                 C 236 107 318 110 352 113
+                 C 386 116 402 142 402 174
+                 C 405 226 403 294 400 340
+                 C 398 378 373 401 338 402
+                 C 290 405 230 403 176 401
+                 C 140 399 110 371 110 336
+                 C 108 284 110 222 112 172
+                 C 114 140 132 115 162 110 Z"
+              fill="#FBF1DC"/>
+        <!-- stitched inset line, like a kalamkari border -->
+        <path d="M164 127
+                 C 232 124 314 127 346 130
+                 C 371 132 384 153 385 178
+                 C 387 228 386 290 383 334
+                 C 381 361 362 381 334 383
+                 C 288 386 232 384 184 382
+                 C 155 380 131 357 131 331
+                 C 129 282 130 226 132 181
+                 C 133 155 145 130 164 127 Z"
+              fill="none" stroke="#C75B39" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round" opacity="0.55"/>
+      </g>
+
+      <!-- ink flecks on the ivory photo card -->
+      <g fill="#1E3057" opacity="0.28">
+        <circle cx="152" cy="170" r="2.6"/>
+        <circle cx="166" cy="158" r="1.7"/>
+        <circle cx="364" cy="346" r="2.4"/>
+        <circle cx="374" cy="330" r="1.6"/>
+      </g>
+
+      <!-- lens -->
+      <circle cx="256" cy="258" r="98" fill="#1E3057"/>
+      <circle cx="256" cy="258" r="84" fill="url(#lensGlow)"/>
+      <circle cx="256" cy="258" r="88" fill="none" stroke="#F0B13B" stroke-width="4" opacity="0.85"/>
+      <path d="M198 212 C 214 190 244 178 272 182" fill="none" stroke="#FBF1DC" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- realistic diya flame: glow, orange outer flame, hot core, wick and ember -->
+      <path d="M257 158
+               C 288 191 307 232 299 268
+               C 292 297 274 314 254 315
+               C 233 316 215 300 210 276
+               C 204 247 220 212 257 158 Z"
+            fill="url(#flameOuter)"/>
+      <path d="M268 188
+               C 286 215 294 245 286 269
+               C 281 285 269 293 260 291
+               C 271 274 275 243 268 188 Z"
+            fill="#FFD15C" opacity="0.7"/>
+      <path d="M255 214
+               C 273 235 282 260 271 283
+               C 263 297 248 300 237 290
+               C 225 278 227 251 255 214 Z"
+            fill="url(#flameCore)"/>
+      <path d="M256 334 C 254 326 254 320 256 313" fill="none" stroke="#3A2418" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="256" cy="312" r="3.2" fill="#FFF1B8"/>
+      <circle cx="279" cy="196" r="2.2" fill="#FFE08A" opacity="0.85"/>
+    </g>
+  </defs>
+
+  <!-- background block -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#1E3057"/>
+
+  <!-- handmade ink border hints -->
+  <g fill="none" stroke="#FBF1DC" stroke-width="5" stroke-linecap="round" opacity="0.45">
+    <path d="M60 92 C 52 68 68 52 92 60"/>
+    <path d="M420 452 C 444 460 460 444 452 420"/>
+  </g>
+
+  <use href="#motif"/>
+
+  <!-- marigold spark -->
+  <g transform="translate(404 126) rotate(10)">
+    <path d="M0 -26 C 4 -10 12 -4 28 0 C 12 4 4 10 0 26 C -4 10 -12 4 -28 0 C -12 -4 -4 -10 0 -26 Z" fill="#F0B13B"/>
+    <circle cx="0" cy="0" r="4" fill="#C75B39"/>
+  </g>
+</svg>
