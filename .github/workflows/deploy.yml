@@ -1,0 +1,67 @@
+name: Deploy Shuddhi website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Refresh GA4 stats every 6 hours (GitHub may delay scheduled runs slightly).
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Sync GA4 stats
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_OAUTH_TOKEN_JSON: ${{ secrets.GA4_OAUTH_TOKEN_JSON }}
+        run: |
+          if [ -n "$GA4_OAUTH_TOKEN_JSON" ] && [ -n "$GA4_PROPERTY_ID" ]; then
+            printf '%s' "$GA4_OAUTH_TOKEN_JSON" > .ga4-oauth-token.json
+            bun run stats:sync || echo "GA4 sync failed; keeping existing public/stats.json"
+          else
+            echo "GA4 secrets not configured; keeping existing public/stats.json"
+          fi
+
+      - name: Build (including static pre-render)
+        run: bun run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
