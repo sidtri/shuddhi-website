@@ -36,6 +36,14 @@ bun run build
 # upload dist/ to shuddhi.sidtri.dev (any static host)
 ```
 
+## Public preview GIFs
+
+- `public/demo/01-cleanup-flow.gif` — Workspace → folder picker → processing → review
+- `public/demo/02-review-and-mark.gif` — Review timeline, marks, bulk select and detail drawer
+- `public/demo/03-keepsakes-and-trash.gif` — Keepsakes and Let go (7-day countdown)
+
+They are rendered on the website `#preview` section. Source/Play listing assets live in `../shuddhi/docs/play/` (static 1080×1920 screenshots, GIFs and a vertical demo MP4).
+
 ## Stats from Google Analytics
 
 The stats section reads `public/stats.json`. To fill it from GA4:

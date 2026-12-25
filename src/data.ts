@@ -51,7 +51,7 @@ export const fallbackTestimonials: Testimonial[] = [
     name: 'Meera S.',
     city: 'Bengaluru',
     quote:
-      'The keepsake albums are lovely. I saved my Goa trip in seconds and let go of the 300 near-identical shots around it.',
-    result: 'Saved 6 keepsakes',
+      'The albums are lovely. I saved my Goa trip in seconds and let go of the 300 near-identical shots around it.',
+    result: 'Saved 6 albums',
   },
 ];

@@ -443,6 +443,71 @@ img {
   margin: 0;
 }
 
+/* ── App preview / demo GIFs ──────────────────────────────── */
+.demo-section {
+  background: var(--cream);
+  padding-bottom: 84px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.demo-phone {
+  width: min(270px, 100%);
+  padding: 9px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, #1a2c4d, #294877);
+  box-shadow:
+    0 22px 45px rgba(20, 36, 63, 0.25),
+    inset 0 0 0 1px rgba(251, 241, 220, 0.16);
+}
+
+.demo-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  background: var(--paper);
+}
+
+.demo-caption {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  max-width: 320px;
+}
+
+.demo-step {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--kumkum);
+  flex: 0 0 auto;
+}
+
+.demo-caption h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.demo-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
 /* ── Stats ────────────────────────────────────────────────── */
 .stats-section {
   background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
@@ -1063,6 +1128,11 @@ img {
   .steps-grid,
   .testimonials-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .demo-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .faq-grid {

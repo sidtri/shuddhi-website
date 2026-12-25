@@ -151,7 +151,7 @@ const features = [
   },
   {
     icon: FolderHeart,
-    title: 'Keepsakes with your own names',
+    title: 'Albums with your own names',
     body: 'Save a day, event or hand-picked set as a named album — and move it into Pictures/Shuddhi on Android.',
   },
   {
@@ -202,7 +202,7 @@ const faqs = [
   },
   {
     q: 'How does Shuddhi organize photos into albums?',
-    a: 'You can save selected photos from Review as a named Keepsake album using your own name. On Android, Shuddhi can also move them into Pictures/Shuddhi/<album> using the system permission sheet.',
+    a: 'You can save selected photos from Review as a named album using your own name. On Android, Shuddhi can also move them into Pictures/Shuddhi/<album> using the system permission sheet.',
   },
   {
     q: 'What AI does Shuddhi use?',
@@ -273,6 +273,7 @@ function App() {
             <span>Shuddhi</span>
           </a>
           <nav className="nav-links" aria-label="Primary">
+            <a href="#preview">Preview</a>
             <a href="#stats">Stats</a>
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
@@ -374,6 +375,65 @@ function App() {
           </div>
         </section>
 
+        <section className="section demo-section" id="preview">
+          <div className="container">
+            <SectionIntro
+              eyebrow="See it in action"
+              title="A quick look at how Shuddhi cleans up."
+              body="From picking a folder to reviewing with Keep, Look again and Let go — everything happens right on your phone."
+              align="center"
+            />
+            <div className="demo-grid">
+              {[
+                {
+                  gif: '/demo/01-cleanup-flow.gif',
+                  step: '01',
+                  title: 'Pick a folder & scan',
+                  body: 'Choose an album, watch on-device AI check quality, group moments and find duplicates.',
+                },
+                {
+                  gif: '/demo/02-review-and-mark.gif',
+                  step: '02',
+                  title: 'Review at your pace',
+                  body: 'Keep what matters, let go of the rest, select in bulk and inspect EXIF and AI signals.',
+                },
+                {
+                  gif: '/demo/03-keepsakes-and-trash.gif',
+                  step: '03',
+                  title: 'Save albums, clear safely',
+                  body: 'Save named albums and let binned photos wait in a 7-day Trash countdown before clearing.',
+                },
+              ].map((item, index) => (
+                <motion.article
+                  className="demo-card"
+                  key={item.gif}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+                  transition={{ duration: 0.55, delay: index * 0.08 }}
+                >
+                  <div className="demo-phone">
+                    <img
+                      src={item.gif}
+                      alt={`${item.title} — Shuddhi app preview`}
+                      loading="lazy"
+                      width={360}
+                      height={640}
+                    />
+                  </div>
+                  <div className="demo-caption">
+                    <span className="demo-step">{item.step}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section stats-section" id="stats">
           <div className="container">
             <SectionIntro
@@ -445,7 +505,7 @@ function App() {
                   icon: FolderHeart,
                   value: stats.keepsakes,
                   format: integer,
-                  label: 'Keepsakes created',
+                  label: 'Albums created',
                   note: 'Named albums saved by you',
                   accent: false,
                 },
@@ -682,6 +742,7 @@ function App() {
             <a href={links.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRight size={13} />
             </a>
+            <a href="/privacy.html">Privacy</a>
             <a href={`mailto:${links.email}`}>{links.email}</a>
             <a href={links.website} target="_blank" rel="noreferrer">
               sidtri.dev <ArrowUpRight size={13} />

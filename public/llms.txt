@@ -1,6 +1,6 @@
 # Shuddhi
 
-> Shuddhi is a free, 100% offline AI photo cleanser and organizer for Android. It finds blurry, dark, low-resolution, screenshot, duplicate and burst photos on-device, lets you review them with Keep / Look again / Let go, and saves selected sets as named Keepsake albums. Your photos are never uploaded.
+> Shuddhi is a free, 100% offline AI photo cleanser and organizer for Android. It finds blurry, dark, low-resolution, screenshot, duplicate and burst photos on-device, lets you review them with Keep / Look again / Let go, and saves selected sets as named Albums. Your photos are never uploaded.
 
 ## Key facts
 
@@ -22,7 +22,7 @@
 - Tags content on-device with Apple MobileCLIP2-S0 via LiteRT: selfie/people, food, mobile screenshot, meme/forwarded, document.
 - Review screen: Keep, Look again, or Let go; bulk marks; filters by outcome, issue, source, tag; timeline, event and list views.
 - Safe 7-day Trash countdown before photos are cleared; restore or clear all now explicitly.
-- Keepsakes: save photos as persistent named albums. On Android, moves them into `Pictures/Shuddhi/<album>` via the system permission sheet and excludes those folders from future scans.
+- Albums: save photos as persistent named albums. On Android, moves them into `Pictures/Shuddhi/<album>` via the system permission sheet and excludes those folders from future scans.
 - Works without internet; all decoding, resizing, pixel stats, hashing and CLIP inference run on the phone (Rust + LiteRT engine).
 
 ## FAQ
@@ -43,7 +43,7 @@ No. It only suggests. Photos marked to let go enter a 7-day Trash countdown; you
 Android now. iPhone is coming soon.
 
 ### How does Shuddhi organize photos into albums?
-Save selected photos as a named Keepsake album. On Android, Shuddhi can move them into `Pictures/Shuddhi/<album>` using the system permission sheet.
+Save selected photos as a named album. On Android, Shuddhi can move them into `Pictures/Shuddhi/<album>` using the system permission sheet.
 
 ### What AI does Shuddhi use?
 On-device Apple MobileCLIP2-S0 vision tags via LiteRT, plus heuristic quality checks. Everything runs locally.
